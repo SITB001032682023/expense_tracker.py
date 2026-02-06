@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <h1>Simple Expense Tracker</h1>
+
+    <form method="POST">
+        <input type="number" step="0.01" name="amount" placeholder="Amount (KES)" required>
+        <input type="text" name="category" placeholder="Category (Food, Transport)" required>
+        <button type="submit">Add Expense</button>
+    </form>
+
+    <h2>Total Spent: KES {{ total }}</h2>
+
+    <ul>
+        {% for expense in expenses %}
+            <li>KES {{ expense[1] }} — {{ expense[2] }}</li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>
